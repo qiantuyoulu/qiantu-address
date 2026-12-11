@@ -22,9 +22,12 @@
   .addr a { color: #0071e3; text-decoration: none; font-size: 17px; font-weight: 700; word-break: break-all; }
   .addr a:active { color: #005bb5; }
   .tip { font-size: 14px; color: #6e6e73; margin-top: 12px; }
-  .follow a { color: #0071e3; text-decoration: none; font-weight: 700; }
-  .follow li { list-style: none; padding: 8px 0; border-bottom: 1px solid #e8e8ed; font-size: 16px; }
-  .follow li:last-child { border-bottom: none; padding-bottom: 0; }
+  #save-url { width: 100%; font-size: 16px; padding: 10px 12px; border: 1px solid #d2d2d7; border-radius: 10px; background: #f5f5f7; color: #1d1d1f; margin: 12px 0 10px; }
+  #copy-btn { background: #0071e3; color: #fff; border: none; border-radius: 999px; padding: 12px 22px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  #copy-btn:active { background: #005bb5; }
+  .save-list { margin-top: 14px; }
+  .save-list li { list-style: none; padding: 8px 0; border-bottom: 1px solid #e8e8ed; font-size: 16px; }
+  .save-list li:last-child { border-bottom: none; padding-bottom: 0; }
   .foot { margin-top: 28px; font-size: 13px; color: #86868b; text-align: center; }
   .foot p { margin-bottom: 4px; }
 </style>
@@ -51,17 +54,19 @@
       <p><a href="https://qt168.top">qt168.top</a>　<a href="https://168qt.top">168qt.top</a></p>
       <p class="note">打开后自动跳到备用入口。</p>
     </div>
-    <p class="tip">如果某个地址打不开，换一个试试；三个都打不开，往下看关注方式。</p>
+    <p class="tip">如果某个地址打不开，换一个试试。</p>
   </div>
 
   <div class="card">
-    <h2>关注我们，第一时间知道新地址</h2>
-    <ul class="follow">
-      <li>X：<a href="https://x.com/qiantuyoulu" target="_blank" rel="noopener">@qiantuyoulu</a></li>
-      <li>Telegram：<a href="https://t.me/qiantuyoulu" target="_blank" rel="noopener">@qiantuyoulu</a></li>
-      <li>微信公众号：钱途有路（微信里搜）</li>
+    <h2>保存这个地址</h2>
+    <p style="font-size:16px;">下次直接进来，不用再找链接：</p>
+    <p><input id="save-url" type="text" readonly value="https://qiantu-address.pages.dev/" onclick="this.select()"></p>
+    <p><button id="copy-btn" type="button">复制地址</button></p>
+    <ul class="save-list">
+      <li>手机浏览器：点分享 → 添加到主屏幕，下次点图标直接进。</li>
+      <li>微信里：长按上面的地址 → 收藏，或发给文件传输助手。</li>
+      <li>电脑浏览器：按 Ctrl+D 收藏本页。</li>
     </ul>
-    <p class="tip">地址有变，会在这里同步更新，也会在上面三个地方通知一次。</p>
   </div>
 
   <div class="foot">
@@ -69,5 +74,8 @@
     <p>收藏本页，官网打不开时回来找。</p>
   </div>
 </div>
+<script>
+(function(){var b=document.getElementById('copy-btn'),u=document.getElementById('save-url');if(!b||!u)return;u.value=location.href;function done(ok){b.textContent=ok?'已复制 ✓':'复制失败，长按地址框复制';setTimeout(function(){b.textContent='复制地址';},2000);}function fallback(){u.focus();u.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}}b.addEventListener('click',function(){var t=u.value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){fallback();});}else{fallback();}});})();
+</script>
 </body>
 </html>
